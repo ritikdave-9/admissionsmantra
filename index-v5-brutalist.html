@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admission Mantra | Neo-Brutalist Edition</title>
+  <meta name="description" content="Admission Mantra — Expert guidance for NEET PG, MBBS, medical and engineering admissions across India and abroad." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --maroon: #941B1B;
+      --navy: #2C4A6E;
+      --gold: #FDC100;
+      --white: #ffffff;
+      --cream: #FFFDF7;
+      --black: #111111;
+      --border: 3px solid var(--black);
+      --shadow: 6px 6px 0 var(--black);
+      --shadow-sm: 4px 4px 0 var(--black);
+      --shadow-lg: 8px 8px 0 var(--black);
+      --ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--black);
+      background: var(--cream);
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, h4, h5, h6 { font-family: 'Inter', sans-serif; line-height: 1.2; font-weight: 800; }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    ul { list-style: none; }
+
+    .container { width: min(1180px, 92%); margin: 0 auto; }
+
+    /* ===== BRUTAL UTILITIES ===== */
+    .brutal-box {
+      background: var(--white);
+      border: var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.2s var(--ease), box-shadow 0.2s ease;
+    }
+    .btn:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-lg); }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--black); }
+    .btn-maroon { background: var(--maroon); color: var(--white); }
+    .btn-navy { background: var(--navy); color: var(--white); }
+    .btn-gold { background: var(--gold); color: var(--black); }
+    .btn-outline { background: var(--white); color: var(--black); }
+    .btn-outline-light { background: transparent; color: var(--white); border-color: var(--white); box-shadow: 4px 4px 0 rgba(0,0,0,0.3); }
+
+    .section-label {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--black);
+      font-weight: 800;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 6px 14px;
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+      transform: rotate(-2deg);
+    }
+    .section-title { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 12px; }
+    .section-desc { color: #333; max-width: 560px; font-size: 1rem; }
+    .section-header { margin-bottom: 48px; }
+    .section-header.center { text-align: center; }
+    .section-header.center .section-desc { margin: 0 auto; }
+
+    /* ===== STAMP BADGE ===== */
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      font-weight: 800;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: 3px dashed var(--maroon);
+      color: var(--maroon);
+      background: rgba(253, 193, 0, 0.35);
+      transform: rotate(-8deg);
+      position: relative;
+    }
+    .stamp::before {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border: 2px dotted var(--maroon);
+      pointer-events: none;
+    }
+
+    /* ===== PRELOADER ===== */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: var(--cream);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 24px;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    #preloader.hidden { opacity: 0; visibility: hidden; }
+    .loader-sticker {
+      width: 100px;
+      height: 100px;
+      background: var(--gold);
+      border: var(--border);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: wiggle 0.6s ease-in-out infinite alternate;
+    }
+    .loader-sticker img { height: 60px; width: auto; }
+    @keyframes wiggle {
+      0% { transform: rotate(-4deg); }
+      100% { transform: rotate(4deg); }
+    }
+    .loader-bar {
+      width: 220px;
+      height: 16px;
+      background: var(--white);
+      border: var(--border);
+      overflow: hidden;
+    }
+    .loader-bar-fill {
+      height: 100%;
+      background: var(--maroon);
+      animation: loadFill 1.2s ease-in-out infinite;
+    }
+    @keyframes loadFill {
+      0% { width: 0%; }
+      50% { width: 85%; }
+      100% { width: 0%; margin-left: 100%; }
+    }
+
+    /* ===== TOP BAR ===== */
+    .top-bar {
+      background: var(--gold);
+      border-bottom: var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 0;
+    }
+    .top-bar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .top-bar a { color: var(--maroon); font-weight: 700; }
+    .top-bar a:hover { text-decoration: underline; }
+    .top-bar-left, .top-bar-right { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    .top-bar svg { width: 15px; height: 15px; margin-right: 5px; vertical-align: middle; }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--white);
+      border-bottom: var(--border);
+      transition: box-shadow 0.3s ease;
+    }
+    .navbar.scrolled { box-shadow: 0 4px 0 var(--black); }
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+    }
+    .logo img { height: 52px; width: auto; transition: transform 0.3s var(--ease); }
+    .logo:hover img { transform: rotate(-3deg) scale(1.05); }
+    .nav-links { display: flex; gap: 22px; align-items: center; }
+    .nav-links a {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--black);
+      padding: 4px 0;
+      border-bottom: 3px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--maroon); border-bottom-color: var(--maroon); }
+    .nav-cta {
+      background: var(--maroon) !important;
+      color: var(--white) !important;
+      padding: 10px 18px !important;
+      border: var(--border) !important;
+      box-shadow: var(--shadow-sm) !important;
+      border-bottom: var(--border) !important;
+    }
+    .nav-cta:hover { transform: translate(-2px, -2px); }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      padding: 8px;
+      z-index: 1001;
+      background: var(--gold);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .hamburger span {
+      width: 26px;
+      height: 3px;
+      background: var(--black);
+      transition: all 0.3s ease;
+    }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+
+    /* ===== HERO ===== */
+    .hero {
+      padding: 60px 0 0;
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      padding-bottom: 60px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--navy);
+      color: var(--white);
+      padding: 8px 16px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+      animation: popIn 0.6s var(--ease) both;
+    }
+    .hero-badge .dot {
+      width: 10px;
+      height: 10px;
+      background: var(--gold);
+      border: 2px solid var(--black);
+      animation: blink 1.2s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.8) rotate(-5deg); }
+      to { opacity: 1; transform: scale(1) rotate(0); }
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      margin-bottom: 16px;
+      animation: popIn 0.6s var(--ease) 0.1s both;
+    }
+    .hero h1 span {
+      display: inline-block;
+      background: var(--gold);
+      padding: 0 10px;
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      transform: rotate(-1deg);
+    }
+    .hero-desc {
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+      max-width: 480px;
+      animation: popIn 0.6s var(--ease) 0.2s both;
+    }
+    .hero-urgency {
+      display: inline-block;
+      background: var(--white);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 28px;
+      animation: popIn 0.6s var(--ease) 0.3s both;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      animation: popIn 0.6s var(--ease) 0.4s both;
+    }
+    .hero-visual { position: relative; animation: popIn 0.7s var(--ease) 0.2s both; }
+    .hero-card {
+      background: var(--navy);
+      color: var(--white);
+      border: var(--border);
+      box-shadow: var(--shadow-lg);
+      padding: 36px 28px;
+      transform: rotate(2deg);
+      transition: transform 0.4s var(--ease);
+      position: relative;
+    }
+    .hero-card:hover { transform: rotate(-1deg) translate(-4px, -4px); }
+    .hero-card-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--gold);
+      border: var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-card h3 { font-size: 1.4rem; margin-bottom: 8px; }
+    .hero-card > p { opacity: 0.85; font-size: 0.92rem; margin-bottom: 24px; }
+    .hero-stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .hero-stat {
+      background: var(--white);
+      color: var(--black);
+      border: var(--border);
+      padding: 14px;
+      text-align: center;
+    }
+    .hero-stat strong { display: block; font-size: 1.5rem; color: var(--maroon); }
+    .hero-stat span { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; }
+    .floating-stamp {
+      position: absolute;
+      z-index: 2;
+    }
+    .floating-stamp-1 { top: -20px; right: -10px; animation: floatStamp 3s ease-in-out infinite; }
+    .floating-stamp-2 { bottom: 30px; left: -30px; animation: floatStamp 3.5s ease-in-out infinite reverse; }
+    @keyframes floatStamp {
+      0%, 100% { transform: rotate(-8deg) translateY(0); }
+      50% { transform: rotate(-12deg) translateY(-8px); }
+    }
+
+    /* ===== TICKER / MARQUEE ===== */
+    .ticker {
+      background: var(--maroon);
+      color: var(--white);
+      border-top: var(--border);
+      border-bottom: var(--border);
+      overflow: hidden;
+      padding: 14px 0;
+    }
+    .ticker-wrap { display: flex; overflow: hidden; }
+    .ticker-track {
+      display: flex;
+      gap: 0;
+      animation: marquee 28s linear infinite;
+      flex-shrink: 0;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 32px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .ticker-item svg { color: var(--gold); flex-shrink: 0; }
+    .ticker-star {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--gold);
+      border: 2px solid var(--black);
+      transform: rotate(45deg);
+      margin: 0 8px;
+    }
+
+    /* ===== ABOUT ===== */
+    .about { padding: 90px 0; background: var(--white); border-bottom: var(--border); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .about-image-main {
+      background: var(--gold);
+      border: var(--border);
+      box-shadow: var(--shadow-lg);
+      padding: 40px 32px;
+      transform: rotate(-2deg);
+      transition: transform 0.4s var(--ease);
+    }
+    .about-image-main:hover { transform: rotate(1deg); }
+    .about-image-main h3 { font-size: 1.5rem; margin-bottom: 12px; }
+    .about-experience {
+      position: absolute;
+      bottom: -24px;
+      right: -16px;
+      background: var(--maroon);
+      color: var(--white);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 20px 24px;
+      text-align: center;
+      transform: rotate(4deg);
+    }
+    .about-experience strong { display: block; font-size: 2.8rem; line-height: 1; }
+    .about-experience span { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+    .about-image { position: relative; }
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 24px 0 28px;
+    }
+    .about-feature {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--cream);
+      border: var(--border);
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: transform 0.25s var(--ease);
+    }
+    .about-feature:hover { transform: rotate(-2deg) translateX(4px); }
+    .about-feature-icon { font-size: 1.3rem; }
+
+    /* ===== SERVICES — INDEX CARDS ===== */
+    #services { padding: 90px 0; background: var(--cream); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .service-card {
+      background: var(--white);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 28px 24px 24px;
+      position: relative;
+      transition: transform 0.35s var(--ease), box-shadow 0.35s ease;
+    }
+    .service-card:hover {
+      transform: rotate(-2deg) translate(-3px, -3px);
+      box-shadow: var(--shadow-lg);
+    }
+    .service-card:nth-child(even):hover { transform: rotate(2deg) translate(-3px, -3px); }
+    .service-num {
+      position: absolute;
+      top: -14px;
+      left: 16px;
+      background: var(--black);
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border: 2px solid var(--gold);
+    }
+    .service-card:nth-child(1) .service-num { background: var(--maroon); border-color: var(--white); color: var(--white); }
+    .service-card:nth-child(2) .service-num { background: var(--navy); border-color: var(--gold); color: var(--gold); }
+    .service-card:nth-child(3) .service-num { background: var(--gold); border-color: var(--black); color: var(--black); }
+    .service-card:nth-child(4) .service-num { background: var(--maroon); border-color: var(--white); color: var(--white); }
+    .service-card:nth-child(5) .service-num { background: var(--navy); border-color: var(--gold); color: var(--gold); }
+    .service-card:nth-child(6) .service-num { background: var(--gold); border-color: var(--black); color: var(--black); }
+    .service-icon {
+      font-size: 2rem;
+      margin: 12px 0 16px;
+      display: inline-block;
+      transition: transform 0.3s var(--ease);
+    }
+    .service-card:hover .service-icon { transform: rotate(12deg) scale(1.15); }
+    .service-card h3 { font-size: 1.15rem; margin-bottom: 10px; }
+    .service-card p { color: #444; font-size: 0.92rem; margin-bottom: 16px; }
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--maroon);
+      background: var(--gold);
+      padding: 8px 14px;
+      border: 2px solid var(--black);
+      transition: transform 0.2s var(--ease);
+    }
+    .service-link:hover { transform: translateX(4px); }
+
+    /* ===== WHY CHOOSE US ===== */
+    .why {
+      padding: 90px 0;
+      background: var(--navy);
+      color: var(--white);
+      border-top: var(--border);
+      border-bottom: var(--border);
+    }
+    .why .section-label { background: var(--gold); color: var(--black); }
+    .why .section-title { color: var(--white); }
+    .why .section-desc { color: rgba(255,255,255,0.8); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .why-card {
+      background: var(--white);
+      color: var(--black);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 28px 22px;
+      transition: transform 0.35s var(--ease);
+    }
+    .why-card:hover { transform: rotate(2deg) translate(-4px, -4px); box-shadow: var(--shadow-lg); }
+    .why-card:nth-child(even):hover { transform: rotate(-2deg) translate(-4px, -4px); }
+    .why-num {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--maroon);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .why-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .why-card p { color: #444; font-size: 0.9rem; }
+
+    /* ===== STATS ===== */
+    .stats {
+      padding: 70px 0;
+      background: var(--gold);
+      border-bottom: var(--border);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .stat-item {
+      background: var(--white);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 32px 20px;
+      text-align: center;
+      transition: transform 0.3s var(--ease);
+    }
+    .stat-item:hover { transform: rotate(-1deg) scale(1.03); }
+    .stat-item:nth-child(even):hover { transform: rotate(1deg) scale(1.03); }
+    .stat-number {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 8px;
+      color: var(--maroon);
+    }
+    .stat-number .plus { color: var(--navy); }
+    .stat-label { font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials {
+      padding: 90px 0;
+      background: var(--cream);
+      overflow: hidden;
+    }
+    .testimonial-slider { position: relative; overflow: hidden; }
+    .testimonial-track {
+      display: flex;
+      gap: 24px;
+      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .testimonial-card {
+      min-width: calc(33.333% - 16px);
+      background: var(--white);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 28px;
+      position: relative;
+      transition: transform 0.35s var(--ease);
+    }
+    .testimonial-card:hover { transform: rotate(-1deg); }
+    .testimonial-card::after {
+      content: '★';
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      font-size: 2rem;
+      color: var(--gold);
+      opacity: 0.5;
+    }
+    .testimonial-stars { color: var(--gold); margin-bottom: 14px; letter-spacing: 3px; font-size: 1rem; }
+    .testimonial-text {
+      color: #333;
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+      line-height: 1.75;
+      font-style: italic;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .testimonial-avatar {
+      width: 48px;
+      height: 48px;
+      background: var(--maroon);
+      color: var(--white);
+      border: var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .testimonial-author strong { display: block; font-size: 0.92rem; }
+    .testimonial-author span { font-size: 0.78rem; color: #555; font-weight: 500; }
+    .slider-controls {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 36px;
+    }
+    .slider-btn {
+      width: 52px;
+      height: 52px;
+      background: var(--gold);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease);
+    }
+    .slider-btn:hover { transform: translate(-2px, -2px) rotate(-5deg); box-shadow: var(--shadow); }
+    .slider-dots { display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
+    .slider-dot {
+      width: 14px;
+      height: 14px;
+      background: var(--white);
+      border: 2px solid var(--black);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .slider-dot.active { background: var(--maroon); width: 32px; }
+
+    /* ===== CTA ===== */
+    .cta { padding: 90px 0; background: var(--white); }
+    .cta-box {
+      background: var(--maroon);
+      color: var(--white);
+      border: var(--border);
+      box-shadow: var(--shadow-lg);
+      padding: 64px 48px;
+      text-align: center;
+      position: relative;
+      transform: rotate(-0.5deg);
+    }
+    .cta-box .stamp {
+      position: absolute;
+      top: -18px;
+      right: 40px;
+      background: var(--gold);
+      color: var(--black);
+      border-color: var(--black);
+    }
+    .cta-box h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); margin-bottom: 14px; }
+    .cta-box p { opacity: 0.9; max-width: 520px; margin: 0 auto 28px; font-size: 1rem; }
+    .cta-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* ===== CONTACT ===== */
+    #contact { padding: 90px 0; background: var(--cream); border-top: var(--border); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .contact-info-item {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 20px;
+      background: var(--white);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 18px;
+      transition: transform 0.3s var(--ease);
+    }
+    .contact-info-item:hover { transform: translateX(6px) rotate(0.5deg); }
+    .contact-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--gold);
+      border: var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .contact-info-item h4 { font-size: 0.95rem; margin-bottom: 4px; }
+    .contact-info-item p, .contact-info-item a { color: #444; font-size: 0.92rem; font-weight: 500; }
+    .contact-info-item a:hover { color: var(--maroon); text-decoration: underline; }
+    .contact-form {
+      background: var(--white);
+      border: var(--border);
+      box-shadow: var(--shadow-lg);
+      padding: 36px;
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block;
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: var(--border);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      background: var(--cream);
+      transition: box-shadow 0.2s ease;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      box-shadow: 4px 4px 0 var(--maroon);
+    }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-success {
+      display: none;
+      background: var(--gold);
+      border: var(--border);
+      padding: 14px;
+      text-align: center;
+      font-weight: 700;
+      margin-top: 14px;
+    }
+    .form-success.show { display: block; animation: popIn 0.4s var(--ease); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.85);
+      border-top: var(--border);
+      padding-top: 60px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 36px;
+      padding-bottom: 40px;
+      border-bottom: 3px solid rgba(255,255,255,0.15);
+    }
+    .footer-brand img { height: 48px; margin-bottom: 14px; }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.75; margin-bottom: 18px; }
+    .footer-social { display: flex; gap: 10px; }
+    .footer-social a {
+      width: 40px;
+      height: 40px;
+      background: var(--gold);
+      color: var(--black);
+      border: 2px solid var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      transition: transform 0.25s var(--ease);
+    }
+    .footer-social a:hover { transform: rotate(-8deg) scale(1.1); }
+    .footer-col h4 {
+      color: var(--white);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 3px solid var(--gold);
+      display: inline-block;
+    }
+    .footer-col ul li { margin-bottom: 8px; }
+    .footer-col ul a { font-size: 0.88rem; font-weight: 500; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--gold); }
+    .footer-bottom {
+      padding: 20px 0;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .footer-bottom a { color: var(--gold); font-weight: 700; }
+
+    /* ===== BACK TO TOP ===== */
+    #backToTop {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 52px;
+      height: 52px;
+      background: var(--gold);
+      color: var(--black);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      font-size: 1.3rem;
+      font-weight: 900;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(16px);
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+    #backToTop.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    #backToTop:hover { transform: translate(-3px, -3px) rotate(-5deg); box-shadow: var(--shadow-lg); }
+
+    /* ===== SCROLL REVEAL ===== */
+    .reveal, .reveal-left, .reveal-right, .reveal-scale {
+      opacity: 0;
+      transition: opacity 0.6s ease, transform 0.6s var(--ease);
+    }
+    .reveal { transform: translateY(40px); }
+    .reveal-left { transform: translateX(-50px); }
+    .reveal-right { transform: translateX(50px); }
+    .reveal-scale { transform: scale(0.85); }
+    .reveal.visible, .reveal-left.visible, .reveal-right.visible, .reveal-scale.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .hero .container { grid-template-columns: 1fr; text-align: center; }
+      .hero-desc, .hero-buttons { margin-left: auto; margin-right: auto; }
+      .hero-buttons { justify-content: center; }
+      .hero-visual { max-width: 440px; margin: 0 auto; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .services-grid, .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .testimonial-card { min-width: calc(50% - 12px); }
+    }
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 290px;
+        height: 100vh;
+        background: var(--white);
+        flex-direction: column;
+        padding: 80px 28px 28px;
+        border-left: var(--border);
+        box-shadow: -6px 0 0 var(--black);
+        transition: right 0.35s ease;
+        align-items: flex-start;
+        gap: 18px;
+      }
+      .nav-links.open { right: 0; }
+      .hamburger { display: flex; }
+      .services-grid, .why-grid { grid-template-columns: 1fr; }
+      .about-features { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .testimonial-card { min-width: 100%; }
+      .cta-box { padding: 48px 24px; }
+      .contact-form { padding: 24px; }
+      .floating-stamp-2 { left: 0; bottom: -10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="loader-sticker">
+      <img src="logo.png" alt="Loading" />
+    </div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+    <p style="font-weight:800;font-size:0.9rem;">Loading Admission Mantra…</p>
+  </div>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="top-bar-left">
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          info@admissionmantra.co.in
+        </span>
+      </div>
+      <div class="top-bar-right">
+        <span>Free Expert Counselling</span>
+        <a href="tel:+919876543210">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          Call Us +91 98765 43210
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#" class="logo">
+        <img src="logo.png" alt="Admission Mantra" />
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#contact" class="nav-cta btn btn-maroon">Get Free Counselling</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge"><span class="dot"></span> Free Expert Counselling Available</div>
+        <h1>Your Future Starts <span>Here</span></h1>
+        <p class="hero-desc">Find the Right College. Build the Right Future. Expert guidance for NEET PG, MBBS, and medical admissions across India and abroad.</p>
+        <div class="hero-urgency">⚡ Hurry Up! Limited counselling slots filling fast — book yours today.</div>
+        <div class="hero-buttons">
+          <a href="#contact" class="btn btn-maroon">Get Free Counselling →</a>
+          <a href="#services" class="btn btn-outline">Explore Services</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="floating-stamp floating-stamp-1">
+          <span class="stamp">✓ Admission Confirmed</span>
+        </div>
+        <div class="floating-stamp floating-stamp-2">
+          <span class="stamp" style="transform:rotate(6deg);background:rgba(148,27,27,0.15);color:var(--maroon);">🏆 Top 1% Rank</span>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <h3>AIIMS Delhi — MD/MS</h3>
+          <p>NEET PG 2025 · Premium Medical Counselling</p>
+          <div class="hero-stats-row">
+            <div class="hero-stat"><strong>500+</strong><span>Students Placed</span></div>
+            <div class="hero-stat"><strong>15+</strong><span>Years Experience</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ticker -->
+  <div class="ticker">
+    <div class="ticker-wrap">
+      <div class="ticker-track" id="tickerTrack">
+        <span class="ticker-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> MBBS Admissions Open 2025</span>
+        <span class="ticker-star"></span>
+        <span class="ticker-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> NEET PG Counselling Guidance</span>
+        <span class="ticker-star"></span>
+        <span class="ticker-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Study MBBS Abroad — Low Cost Options</span>
+        <span class="ticker-star"></span>
+        <span class="ticker-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> 1:1 Personalized Counselling Sessions</span>
+        <span class="ticker-star"></span>
+        <span class="ticker-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> BDS · BAMS · BHMS · BTech Admissions</span>
+        <span class="ticker-star"></span>
+        <!-- duplicate for seamless loop -->
+        <span class="ticker-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> MBBS Admissions Open 2025</span>
+        <span class="ticker-star"></span>
+        <span class="ticker-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> NEET PG Counselling Guidance</span>
+        <span class="ticker-star"></span>
+        <span class="ticker-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Study MBBS Abroad — Low Cost Options</span>
+        <span class="ticker-star"></span>
+        <span class="ticker-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> 1:1 Personalized Counselling Sessions</span>
+        <span class="ticker-star"></span>
+        <span class="ticker-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> BDS · BAMS · BHMS · BTech Admissions</span>
+        <span class="ticker-star"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image reveal-left">
+          <div class="about-image-main">
+            <h3>Welcome to Admission Mantra</h3>
+            <p>Your trusted partner for medical and engineering admissions across India and abroad.</p>
+          </div>
+          <div class="about-experience">
+            <strong data-count="15">0</strong>
+            <span>Years Experience</span>
+          </div>
+        </div>
+        <div class="about-content reveal-right">
+          <span class="section-label">About Us</span>
+          <h2 class="section-title">Premier Admission Counselling Services</h2>
+          <p>Your premier destination for innovative and comprehensive NEET counselling services. Admission Mantra is dedicated to guiding and supporting students on their journey to excel in the field of medicine and engineering.</p>
+          <p style="margin-top:12px;">We understand the challenges and complexities of the admission process. That's why we offer personalized assistance and expert guidance every step of the way — from state quota counselling to exploring alternative medical courses and securing seats in prestigious colleges.</p>
+          <div class="about-features">
+            <div class="about-feature"><div class="about-feature-icon">🎯</div><span>Personalized Guidance</span></div>
+            <div class="about-feature"><div class="about-feature-icon">📋</div><span>End-to-End Support</span></div>
+            <div class="about-feature"><div class="about-feature-icon">🏥</div><span>Top Medical Colleges</span></div>
+            <div class="about-feature"><div class="about-feature-icon">🌍</div><span>Study Abroad Options</span></div>
+          </div>
+          <a href="#services" class="btn btn-navy">Discover Our Services →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header center reveal">
+        <span class="section-label">Our Services</span>
+        <h2 class="section-title">Admission &amp; Counselling Services</h2>
+        <p class="section-desc">Expert guidance for medical and engineering admissions across India and abroad.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal" style="transition-delay:0.05s">
+          <span class="service-num">01</span>
+          <div class="service-icon">🏥</div>
+          <h3>MBBS India</h3>
+          <p>Get admission in top government &amp; private medical colleges across India with expert counselling support.</p>
+          <a href="#contact" class="service-link">Learn More →</a>
+        </div>
+        <div class="service-card reveal" style="transition-delay:0.1s">
+          <span class="service-num">02</span>
+          <div class="service-icon">✈️</div>
+          <h3>MBBS Abroad</h3>
+          <p>Affordable and globally recognized medical education in top countries with complete documentation support.</p>
+          <a href="#contact" class="service-link">Learn More →</a>
+        </div>
+        <div class="service-card reveal" style="transition-delay:0.15s">
+          <span class="service-num">03</span>
+          <div class="service-icon">🦷</div>
+          <h3>BDS (Dental)</h3>
+          <p>Step into the world of dentistry with advanced clinical training at reputed dental colleges nationwide.</p>
+          <a href="#contact" class="service-link">Learn More →</a>
+        </div>
+        <div class="service-card reveal" style="transition-delay:0.2s">
+          <span class="service-num">04</span>
+          <div class="service-icon">🌿</div>
+          <h3>BAMS (Ayurveda)</h3>
+          <p>Build a career in traditional Indian medicine with modern opportunities and growing demand worldwide.</p>
+          <a href="#contact" class="service-link">Learn More →</a>
+        </div>
+        <div class="service-card reveal" style="transition-delay:0.25s">
+          <span class="service-num">05</span>
+          <div class="service-icon">💊</div>
+          <h3>BHMS (Homeopathy)</h3>
+          <p>Holistic medical career with growing demand worldwide. Expert guidance for seat selection and admission.</p>
+          <a href="#contact" class="service-link">Learn More →</a>
+        </div>
+        <div class="service-card reveal" style="transition-delay:0.3s">
+          <span class="service-num">06</span>
+          <div class="service-icon">⚙️</div>
+          <h3>BTech (Engineering)</h3>
+          <p>Top engineering programs with specialization in modern technologies at India's leading institutions.</p>
+          <a href="#contact" class="service-link">Learn More →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="why" id="why">
+    <div class="container">
+      <div class="section-header center reveal">
+        <span class="section-label">Why Choose Us</span>
+        <h2 class="section-title">Why Choose Our Counselling Service?</h2>
+        <p class="section-desc">We combine expertise, personalization, and proven results to guide you toward your career goals.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card reveal" style="transition-delay:0.05s">
+          <div class="why-num">01</div>
+          <h3>Expert Guidance</h3>
+          <p>With over 15 years of experience, our team understands the intricacies of the medical admission industry.</p>
+        </div>
+        <div class="why-card reveal" style="transition-delay:0.1s">
+          <div class="why-num">02</div>
+          <h3>Personalized Approach</h3>
+          <p>We tailor counselling sessions to address your specific goals and concerns for maximum success.</p>
+        </div>
+        <div class="why-card reveal" style="transition-delay:0.15s">
+          <div class="why-num">03</div>
+          <h3>Comprehensive Support</h3>
+          <p>From exam preparation to post-counselling assistance, we provide support every step of the way.</p>
+        </div>
+        <div class="why-card reveal" style="transition-delay:0.2s">
+          <div class="why-num">04</div>
+          <h3>Proven Track Record</h3>
+          <p>Our services have helped numerous students achieve their dream of pursuing higher education in medicine.</p>
+        </div>
+        <div class="why-card reveal" style="transition-delay:0.25s">
+          <div class="why-num">05</div>
+          <h3>Continuous Support</h3>
+          <p>Our commitment doesn't end after counselling. We offer ongoing support to keep you motivated and focused.</p>
+        </div>
+        <div class="why-card reveal" style="transition-delay:0.3s">
+          <div class="why-num">06</div>
+          <h3>Transparent Process</h3>
+          <p>We believe in transparency and honesty, providing accurate information for informed decisions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats" id="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item reveal-scale">
+          <div class="stat-number"><span data-count="500">0</span><span class="plus">+</span></div>
+          <div class="stat-label">Students Positively Impacted</div>
+        </div>
+        <div class="stat-item reveal-scale" style="transition-delay:0.1s">
+          <div class="stat-number"><span data-count="15">0</span><span class="plus">+</span></div>
+          <div class="stat-label">Years of Experience</div>
+        </div>
+        <div class="stat-item reveal-scale" style="transition-delay:0.2s">
+          <div class="stat-number">1:1</div>
+          <div class="stat-label">Counselling Sessions</div>
+        </div>
+        <div class="stat-item reveal-scale" style="transition-delay:0.3s">
+          <div class="stat-number"><span data-count="98">0</span><span class="plus">%</span></div>
+          <div class="stat-label">Success Rate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header center reveal">
+        <span class="section-label">Success Stories</span>
+        <h2 class="section-title">Alumni Testimonials</h2>
+        <p class="section-desc">Hear from doctors and engineers who achieved their dreams with our guidance.</p>
+      </div>
+      <div class="testimonial-slider reveal">
+        <div class="testimonial-track" id="testimonialTrack">
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"I can't express how grateful I am for the Admission Mantra team. Their personalized approach and in-depth knowledge helped me secure my desired specialization. I highly recommend their services."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">DR</div>
+              <div><strong>Dr. Rahul Sharma</strong><span>MD Pediatrics, AIIMS</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"Their expertise turned what seemed like an insurmountable challenge into a manageable process. With their assistance, I secured admission in my dream specialty at a top institute."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">PS</div>
+              <div><strong>Dr. Priya Singh</strong><span>MS OBGY, KGMU</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"The team's dedication is commendable. Their comprehensive approach helped me make informed decisions, ultimately leading to securing a seat in my preferred specialty."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">AK</div>
+              <div><strong>Dr. Amit Kumar</strong><span>MD Radiology, MAMC</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"I am thoroughly impressed with the timely responsiveness and effective resolution of all my inquiries. Admission Mantra made my MBBS abroad dream a reality within my budget."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">NV</div>
+              <div><strong>Neha Verma</strong><span>MBBS, Russia</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"It was truly a remarkable experience. Their consistent updates played a crucial role in securing admission to the OBGY branch at a prestigious institute. Life-changing guidance!"</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">SJ</div>
+              <div><strong>Dr. Sneha Joshi</strong><span>MS OBGY, BHU</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="slider-controls">
+          <button class="slider-btn" id="prevBtn" aria-label="Previous">←</button>
+          <button class="slider-btn" id="nextBtn" aria-label="Next">→</button>
+        </div>
+        <div class="slider-dots" id="sliderDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="container">
+      <div class="cta-box reveal-scale">
+        <span class="stamp">Limited Slots!</span>
+        <h2>Ready to Start Your Medical Career Journey?</h2>
+        <p>Let Admission Mantra empower you to achieve your dreams and embark on a fulfilling career in the medical field.</p>
+        <div class="cta-buttons">
+          <a href="tel:+919876543210" class="btn btn-gold">📞 Call +91 98765 43210</a>
+          <a href="#contact" class="btn btn-outline-light">Email Us →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header center reveal">
+        <span class="section-label">Contact Us</span>
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-desc">Book your free counselling session today. Our experts are ready to guide you.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="reveal-left">
+          <div class="contact-info-item">
+            <div class="contact-icon">📍</div>
+            <div><h4>Office Address</h4><p>New Delhi, India</p></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon">📞</div>
+            <div><h4>Phone</h4><a href="tel:+919876543210">+91 98765 43210</a></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon">✉️</div>
+            <div><h4>Email</h4><a href="mailto:info@admissionmantra.co.in">info@admissionmantra.co.in</a></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon">🌐</div>
+            <div><h4>Website</h4><a href="https://www.admissionmantra.co.in">www.admissionmantra.co.in</a></div>
+          </div>
+        </div>
+        <form class="contact-form reveal-right" id="contactForm">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Enter your name" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX" required />
+          </div>
+          <div class="form-group">
+            <label for="course">Interested Course</label>
+            <select id="course" required>
+              <option value="">Select a course</option>
+              <option>MBBS India</option>
+              <option>MBBS Abroad</option>
+              <option>BDS</option>
+              <option>BAMS</option>
+              <option>BHMS</option>
+              <option>BTech</option>
+              <option>NEET PG Counselling</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Tell us about your requirements..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-maroon" style="width:100%;">Book Free Counselling →</button>
+          <div class="form-success" id="formSuccess">✓ Thank you! We'll contact you within 24 hours.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="logo.png" alt="Admission Mantra" />
+          <p>Admission Mantra is your trusted partner for medical and engineering admissions. Expert counselling, personalized guidance, and proven results.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Instagram">in</a>
+            <a href="#" aria-label="YouTube">▶</a>
+            <a href="#" aria-label="WhatsApp">W</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">MBBS India</a></li>
+            <li><a href="#services">MBBS Abroad</a></li>
+            <li><a href="#services">NEET PG Counselling</a></li>
+            <li><a href="#services">Engineering Admissions</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+            <li><a href="mailto:info@admissionmantra.co.in">info@admissionmantra.co.in</a></li>
+            <li><a href="https://www.admissionmantra.co.in">www.admissionmantra.co.in</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 <a href="#">Admission Mantra</a>. All Rights Reserved. | Designed with care for aspiring doctors &amp; engineers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button id="backToTop" aria-label="Back to top">↑</button>
+
+  <script>
+    // Preloader
+    window.addEventListener('load', () => {
+      setTimeout(() => document.getElementById('preloader').classList.add('hidden'), 1000);
+    });
+
+    // Navbar scroll + back to top
+    const navbar = document.getElementById('navbar');
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+      backToTop.classList.toggle('visible', window.scrollY > 400);
+    });
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Mobile menu
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // Counter animation
+    const counters = document.querySelectorAll('[data-count]');
+    let countersAnimated = false;
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !countersAnimated) {
+          countersAnimated = true;
+          counters.forEach(counter => {
+            const target = parseInt(counter.getAttribute('data-count'));
+            const duration = 1800;
+            const step = target / (duration / 16);
+            let current = 0;
+            const update = () => {
+              current += step;
+              if (current < target) {
+                counter.textContent = Math.floor(current);
+                requestAnimationFrame(update);
+              } else {
+                counter.textContent = target;
+              }
+            };
+            update();
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+    const statsSection = document.getElementById('stats');
+    if (statsSection) counterObserver.observe(statsSection);
+
+    const aboutExp = document.querySelector('.about-experience strong[data-count]');
+    if (aboutExp) {
+      let aboutDone = false;
+      const aboutObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !aboutDone) {
+            aboutDone = true;
+            const target = parseInt(aboutExp.getAttribute('data-count'));
+            let current = 0;
+            const step = target / 50;
+            const tick = () => {
+              current += step;
+              if (current < target) {
+                aboutExp.textContent = Math.floor(current);
+                requestAnimationFrame(tick);
+              } else {
+                aboutExp.textContent = target + '+';
+              }
+            };
+            tick();
+          }
+        });
+      }, { threshold: 0.5 });
+      aboutObserver.observe(aboutExp.closest('.about-image'));
+    }
+
+    // Testimonial slider
+    const track = document.getElementById('testimonialTrack');
+    const cards = track.querySelectorAll('.testimonial-card');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const dotsContainer = document.getElementById('sliderDots');
+    let currentSlide = 0;
+    let slidesToShow = 3;
+    let autoSlide;
+
+    function getSlidesToShow() {
+      if (window.innerWidth <= 768) return 1;
+      if (window.innerWidth <= 1024) return 2;
+      return 3;
+    }
+
+    function createDots() {
+      dotsContainer.innerHTML = '';
+      slidesToShow = getSlidesToShow();
+      const totalDots = Math.max(1, cards.length - slidesToShow + 1);
+      for (let i = 0; i < totalDots; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'slider-dot' + (i === 0 ? ' active' : '');
+        dot.addEventListener('click', () => goToSlide(i));
+        dotsContainer.appendChild(dot);
+      }
+    }
+
+    function updateSlider() {
+      slidesToShow = getSlidesToShow();
+      const gap = 24;
+      const cardWidth = cards[0].offsetWidth + gap;
+      track.style.transform = 'translateX(-' + (currentSlide * cardWidth) + 'px)';
+      dotsContainer.querySelectorAll('.slider-dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentSlide);
+      });
+    }
+
+    function goToSlide(index) {
+      slidesToShow = getSlidesToShow();
+      const maxSlide = Math.max(0, cards.length - slidesToShow);
+      currentSlide = Math.max(0, Math.min(index, maxSlide));
+      updateSlider();
+    }
+
+    function nextSlide() {
+      slidesToShow = getSlidesToShow();
+      const maxSlide = Math.max(0, cards.length - slidesToShow);
+      currentSlide = currentSlide >= maxSlide ? 0 : currentSlide + 1;
+      updateSlider();
+    }
+
+    function prevSlideFn() {
+      slidesToShow = getSlidesToShow();
+      const maxSlide = Math.max(0, cards.length - slidesToShow);
+      currentSlide = currentSlide <= 0 ? maxSlide : currentSlide - 1;
+      updateSlider();
+    }
+
+    createDots();
+    updateSlider();
+    nextBtn.addEventListener('click', () => { nextSlide(); resetAutoSlide(); });
+    prevBtn.addEventListener('click', () => { prevSlideFn(); resetAutoSlide(); });
+
+    function startAutoSlide() { autoSlide = setInterval(nextSlide, 5000); }
+    function resetAutoSlide() { clearInterval(autoSlide); startAutoSlide(); }
+    startAutoSlide();
+    window.addEventListener('resize', () => { createDots(); updateSlider(); });
+
+    // Contact form
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('formSuccess').classList.add('show');
+      e.target.reset();
+      setTimeout(() => document.getElementById('formSuccess').classList.remove('show'), 5000);
+    });
+
+    // Active nav highlight
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY + 120;
+      sections.forEach(section => {
+        const top = section.offsetTop;
+        const height = section.offsetHeight;
+        const id = section.getAttribute('id');
+        if (scrollY >= top && scrollY < top + height) {
+          navLinks.querySelectorAll('a:not(.nav-cta)').forEach(a => {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
